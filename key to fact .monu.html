@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>System Breach</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: red;
+      font-family: monospace;
+      overflow: hidden;
+    }
+    #container {
+      padding: 20px;
+    }
+    #warning {
+      font-size: 28px;
+      font-weight: bold;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+    #timer {
+      font-size: 22px;
+      color: yellow;
+    }
+    #logs {
+      margin-top: 20px;
+      color: lime;
+    }
+  </style>
+</head>
+
+<body onclick="startPrank()">
+
+<div id="container">
+  <div id="warning">⚠ SYSTEM HACKED ⚠</div>
+  <div id="timer">Tap anywhere to start...</div>
+  <div id="logs"></div>
+</div>
+
+<script>
+function startPrank() {
+  document.documentElement.requestFullscreen();
+
+  // Sound (beep)
+  let audio = new Audio("https://www.soundjay.com/button/beep-07.wav");
+  setInterval(() => {
+    audio.play();
+  }, 1000);
+
+  // Vibration (mobile only)
+  if (navigator.vibrate) {
+    setInterval(() => {
+      navigator.vibrate([500, 300, 500]);
+    }, 1500);
+  }
+
+  // Logs
+  let logs = [
+    "Connecting to server...",
+    "Bypassing firewall...",
+    "Accessing data...",
+    "Uploading files...",
+    "Tracking device...",
+    "Finalizing hack..."
+  ];
+
+  let i = 0;
+  function showLogs() {
+    if (i < logs.length) {
+      document.getElementById("logs").innerHTML += logs[i] + "<br>";
+      i++;
+      setTimeout(showLogs, 1500);
+    }
+  }
+  showLogs();
+
+  // Timer
+  let time = 120;
+  let timer = setInterval(() => {
+    time--;
+    document.getElementById("timer").innerText = "Time Left: " + time + "s";
+
+    if (time <= 0) {
+      clearInterval(timer);
+      alert("😂 Relax bhai, PRANK tha!");
+      document.exitFullscreen();
+    }
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
